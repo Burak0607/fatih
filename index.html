@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bereket Kurban Satış ve Kesim Entegre Tesisi</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: #f4f6f4; color: #333; min-height: 100vh; display: flex; flex-direction: column; }
+        header { background: linear-gradient(135deg, #1e4620 0%, #2e7d32 100%); color: white; padding: 30px 5%; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        header h1 { font-size: 2.3rem; margin-bottom: 5px; }
+        header p { font-size: 1.1rem; color: #a5d6a7; }
+        
+        .info-banner { max-width: 1200px; margin: 30px auto; background: white; padding: 25px; border-radius: 12px; border-left: 6px solid #2e7d32; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .info-card h3 { color: #1e4620; margin-bottom: 8px; }
+        .info-card p { font-size: 0.95rem; color: #666; line-height: 1.4; }
+
+        .container { max-width: 1200px; margin: 0 auto 50px auto; padding: 0 20px; width: 100%; }
+        .section-title { font-size: 1.8rem; color: #1e4620; margin-bottom: 25px; border-bottom: 2px solid #2e7d32; padding-bottom: 10px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 30px; }
+        .kurban-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 12px rgba(0,0,0,0.05); border: 1px solid #e0e0e0; display: flex; flex-direction: column; transition: 0.3s; }
+        .kurban-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        
+        .kurban-image-area { width: 100%; height: 210px; background: #e2e8f0; position: relative; overflow: hidden; }
+        .kurban-image-area img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .kurban-status { position: absolute; top: 10px; right: 10px; padding: 6px 12px; font-weight: bold; border-radius: 6px; font-size: 0.8rem; text-transform: uppercase; color: white; }
+        .status-satista { background-color: #2e7d32; }
+        .status-doldu { background-color: #ef6c00; }
+        .status-satildi { background-color: #c62828; }
+        
+        .kurban-body { padding: 20px; flex: 1; }
+        .kurban-body h2 { font-size: 1.3rem; color: #2e7d32; margin-bottom: 12px; display: flex; justify-content: space-between; }
+        .kurban-body h2 span { font-size: 0.85rem; background: #f0f0f0; color: #555; padding: 4px 8px; border-radius: 4px; align-self: center; }
+        .detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee; font-size: 0.95rem; }
+        .detail-row span:last-child { font-weight: 600; }
+        
+        .hisse-bar-container { margin-top: 15px; }
+        .hisse-text { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; font-weight: bold; }
+        .hisse-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden; }
+        .hisse-progress { height: 100%; background: #2e7d32; }
+        
+        .btn-contact { display: block; width: 100%; text-align: center; background: #2e7d32; color: white; padding: 14px; text-decoration: none; font-weight: bold; border-radius: 0 0 12px 12px; font-size: 1.05rem; border: none; cursor: pointer; transition: 0.2s; }
+        .btn-contact:hover { background: #1e4620; }
+        footer { background: #1e4620; color: #a5d6a7; text-align: center; padding: 20px; font-size: 0.9rem; margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🐑 Bereket Kurban Satış & Kesim Tesisleri</h1>
+        <p>Dini Vecibelere Uygun, Hijyenik Entegre Tesis — Canlı Stok ve Hisse Takip Sistemi</p>
+    </header>
+
+    <div class="info-banner">
+        <div class="info-card"><h3>İslami Usullere Uygun Kesim</h3><p>Tüm kurbanlıklar tekbirler eşliğinde, vekaletiniz alınarak profesyonel kasaplarca kesilir.</p></div>
+        <div class="info-card"><h3>Hijyenik Paketleme</h3><p>Kesilen etler kemiklerinden sıyrılır, hisse sahiplerine eşit kilolarda teslim edilir.</p></div>
+        <div class="info-card"><h3>Canlı Hisse Durumu</h3><p>Ahırdaki güncel satış ve kalan hisse durumlarını listemizden anlık inceleyebilirsiniz.</p></div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Güncel Kurbanlık Listemiz</h2>
+        <div class="grid" id="kurban-stok-alani"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Bereket Kurban Entegre Tesisleri. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+    // --- 📳 İŞLETME CEP TELEFONU NUMARANIZ ---
+    var isletmeTelefonu = "5343706350"; 
+
+    // --- 🐂 GÜNCEL STOK VERİLERİNİZ ---
+    var kurbanlikVerileri = [
+        {
+            kupeNo: "TR0612345",
+            tur: "Büyükbaş",
+            irk: "Simental Düve",
+            kilo: 520,
+            toplamFiyat: 140000,
+            toplamHisse: 7,
+            satilanHisse: 3,
+            durum: "Satışta",
+            resim: "https://unsplash.com" 
+        },
+        {
+            kupeNo: "TR0645678",
+            tur: "Büyükbaş",
+            irk: "Angus Tosun",
+            kilo: 680,
+            toplamFiyat: 195000,
+            toplamHisse: 7,
+            satilanHisse: 7,
+            durum: "Hisse Doldu",
+            resim: "https://unsplash.com"
+        }
+    ];
+
+    function kurbanlariListele() {
+        var htmlAlan = document.getElementById("kurban-stok-alani");
+        htmlAlan.innerHTML = "";
+
+        kurbanlikVerileri.forEach(function(k) {
+            var kalanHisse = k.toplamHisse - k.satilanHisse;
+            var yuzde = (k.satilanHisse / k.toplamHisse) * 100;
+            
+            var durumText = "Satışta"; var durumClass = "status-satista";
+            if(k.durum === 'Hisse Doldu') { durumText = "Hisse Doldu"; durumClass = "status-doldu"; }
+            if(k.durum === 'Satıldı') { durumText = "Satıldı"; durumClass = "status-satildi"; }
+
+            var hisseHtml = "";
+            if(k.toplamHisse > 1) {
+                var hisseFiyat = k.toplamFiyat / k.toplamHisse;
+                hisseHtml = `
+                    <div class="detail-row"><span>Hisse Başı Fiyat:</span><span style="color:#1e4620;">${hisseFiyat.toLocaleString('tr-TR')} TL</span></div>
+                    <div class="hisse-bar-container">
+                        <div class="hisse-text">
+                            <span>Satılan: ${k.satilanHisse} / ${k.toplamHisse} Hisse</span>
+                            <span style="color: ${kalanHisse > 0 ? '#2e7d32' : '#c62828'};">${kalanHisse > 0 ? "Son " + kalanHisse + " Hisse!" : "Hisse Doldu"}</span>
+                        </div>
+                        <div class="hisse-bar"><div class="hisse-progress" style="width: ${yuzde}%;"></div></div>
+                    </div>`;
+            } else {
+                hisseHtml = `<div class="detail-row"><span>Satış Türü:</span><span>Tek Malik (Tek Kişilik)</span></div>`;
+            }
+
+            var kart = document.createElement("div");
+            kart.className = "kurban-card";
+            kart.innerHTML = `
+                <div class="kurban-image-area">
+                    <img src="${k.resim}" alt="Kurbanlık">
+                    <div class="kurban-status ${durumClass}">${durumText}</div>
+                </div>
+                <div class="kurban-body">
+                    <h2>${k.irk} <span>Küp No: ${k.kupeNo}</span></h2>
+                    <div class="detail-row"><span>Kategori:</span><span>${k.tur}</span></div>
+                    <div class="detail-row"><span>Canlı Ağırlık:</span><span>${k.kilo} KG</span></div>
+                    <div class="detail-row"><span>Toplam Fiyat:</span><span style="color:#2e7d32; font-size:1.1rem;">${k.toplamFiyat.toLocaleString('tr-TR')} TL</span></div>
+                    ${hisseHtml}
+                </div>
+            `;
+
+            var mesajTaslagi = `Selamun Aleykum, Bereket Kurban sitenizden ilaninizi gordum. Kupe No: ${k.kupeNo} olan ${k.irk} hakkinda bilgi almak istiyorum.`;
+            
+            // 🌟 RESMİ RESMİ WHATSAPP EVRENSEL PROTOKOL LİNKİ (Tüm dünyada kullanılan en kararlı standart)
+            var whatsappLink = "https://wa.me" + isletmeTelefonu + "?text=" + encodeURIComponent(mesajTaslagi);
+
+            var buton = document.createElement("a");
+            buton.className = "btn-contact";
+            buton.href = whatsappLink;
+            // Canlı internet ortamında target="_blank" kullanmak pop-up engellerini %100 baypas eder
+            buton.target = "_blank"; 
+            buton.innerHTML = "💬 WhatsApp ile İletişime Geç";
+
+            kart.appendChild(buton);
+            htmlAlan.appendChild(kart);
+        });
+    }
+
+    window.onload = kurbanlariListele;
+    </script>
+</body>
+</html>
